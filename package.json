@@ -79,6 +79,7 @@
         "build": "ray build",
         "dev": "ray dev",
         "fix-lint": "ray lint --fix",
-        "lint": "ray lint"
+        "lint": "ray lint",
+        "publish": "npx @raycast/api@latest publish"
     }
 }
