@@ -1,6 +1,6 @@
 # RemBg - Raycast Extension
 
-A simple Raycast extension to remove backgrounds from images quickly, powered by [rembg](https://github.com/danielgatis/rembg).
+Remove backgrounds from images directly from Raycast. Runs 100% locally using [rembg](https://github.com/danielgatis/rembg) — no API, no cloud, no data leaves your Mac. Produces significantly better results than the built-in macOS background removal.
 
 ## Features
 
@@ -9,16 +9,19 @@ A simple Raycast extension to remove backgrounds from images quickly, powered by
 
 ## Requirements
 
-You need `rembg` installed on your Mac. You can install it via Python:
+You need **Python 3.10 to 3.13** installed on your Mac. That's it — `rembg` is automatically installed on first run if needed.
 
-```bash
-pip install rembg
-```
+The first setup can take a few minutes (virtualenv + package install + model download).
+
+### Troubleshooting
+
+- If setup fails, install Python 3.13 with `brew install python@3.13`.
+- Restart Raycast and run the command again.
 
 ## Settings
 
-In the Raycast extension settings, you can configure:
-
-- **Rembg Path**: The absolute path to your `rembg` executable (default: `/opt/homebrew/Caskroom/miniconda/base/bin/rembg`). Make sure to update this if your `rembg` is installed elsewhere (run `which rembg` in your terminal to find out).
-- **Output Suffix**: The text added to the new file's name (default: `_nobg`).
-- **Copy to Clipboard**: Whether to automatically copy the final image to your clipboard after processing.
+- **Output Suffix**: Text added to the output filename (default: `_nobg`).
+- **Copy to Clipboard**: Automatically copy the result to your clipboard after processing.
+- **Processing Mode**:
+  - `Quality`: Best cutout (heavier models + alpha matting + mask cleanup).
+  - `Speed`: Fastest processing (lightweight model, minimal post-processing).
